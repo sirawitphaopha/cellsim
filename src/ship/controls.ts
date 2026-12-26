@@ -1,0 +1,106 @@
+/** ช่องควบคุมกับหน้าปัด ลำดับต้องตรงกับ `Control` และ `Gauge` ใน rust/core/src/systems.rs */
+export const CONTROLS = [
+  "HeadLamp",
+  "CabinLight",
+  "RedLight",
+  "ReadingLamp",
+  "Sonar",
+  "BallastPump",
+  "Equalize",
+  "InnerDoor",
+  "OuterDoor",
+  "EngineDoor",
+  "ArmLeft",
+  "ArmRight",
+  "Horn",
+  "Engine",
+  "BlowBallast",
+  "Emergency",
+  "Fan",
+  "Oxygen",
+  "RaisePressure",
+  "LowerPressure",
+  "TankLeft",
+  "TankRight",
+  "Refuel",
+  "Throttle",
+  "SideFan",
+  "Ballast",
+  "Trim",
+] as const;
+export type Control = (typeof CONTROLS)[number];
+
+export const GAUGES = [
+  "depth",
+  "speed",
+  "heading",
+  "pitch",
+  "water_temp",
+  "outside",
+  "cabin",
+  "lock",
+  "lock_water",
+  "oxygen",
+  "carbon",
+  "fuel_left",
+  "fuel_right",
+  "battery",
+  "rpm",
+  "oil",
+  "ballast",
+  "inner_door",
+  "outer_door",
+  "engine_door",
+  "arm_left",
+  "arm_right",
+  "crank",
+] as const;
+export type Gauge = (typeof GAUGES)[number];
+export type Readings = Record<Gauge, number>;
+export type Settings = Record<Control, number>;
+
+export const LEVERS: ReadonlySet<Control> = new Set(["Throttle", "SideFan", "Ballast", "Trim"]);
+
+/** ชื่อกับผลของมัน ใช้บนป้ายชี้และแผงควบคุม */
+export const ABOUT: Record<Control, { name: string; does: string; group: string }> = {
+  Engine: { name: "เครื่องยนต์", does: "ดับแล้วใช้มอเตอร์ไฟฟ้า แรงเหลือหนึ่งในสาม", group: "ขับเคลื่อน" },
+  Throttle: { name: "คันเร่ง", does: "ดันไปข้างหน้าแล้วยานแล่นเอง", group: "ขับเคลื่อน" },
+  SideFan: { name: "คันใบพัดข้าง", does: "ดันยานไปทางซ้ายหรือขวา", group: "ขับเคลื่อน" },
+  Trim: { name: "คันเงยหัว", does: "เงยหรือก้มหัวยาน", group: "ขับเคลื่อน" },
+  Ballast: { name: "คันอับเฉา", does: "สูบน้ำเข้าให้จม ไล่น้ำออกให้ลอย", group: "ขับเคลื่อน" },
+  BallastPump: { name: "ปั๊มอับเฉา", does: "ต้องเปิดไว้ คันอับเฉาจึงทำงาน", group: "ขับเคลื่อน" },
+  BlowBallast: { name: "ปล่อยน้ำอับเฉา", does: "ไล่น้ำทั้งหมด ยานลอยขึ้นเร็ว", group: "ขับเคลื่อน" },
+  HeadLamp: { name: "ไฟหน้า", does: "ส่องทางข้างหน้า", group: "ไฟ" },
+  CabinLight: { name: "ไฟในห้อง", does: "โคมเพดานทั้งสามห้องกับเส้นไฟพื้น", group: "ไฟ" },
+  RedLight: { name: "ไฟแดง", does: "แสงแดงสำหรับมองข้างนอกตอนมืด", group: "ไฟ" },
+  ReadingLamp: { name: "ไฟอ่านแผนที่", does: "โคมบนโต๊ะแผนที่", group: "ไฟ" },
+  Sonar: { name: "โซนาร์", does: "แสดงออร์แกเนลล์รอบยาน", group: "เครื่องมือ" },
+  ArmLeft: { name: "แขนกลซ้าย", does: "ยื่นหรือพับแขน", group: "เครื่องมือ" },
+  ArmRight: { name: "แขนกลขวา", does: "ยื่นหรือพับแขน", group: "เครื่องมือ" },
+  Horn: { name: "แตรสัญญาณ", does: "ส่งเสียงแตร", group: "เครื่องมือ" },
+  Emergency: { name: "ฉุกเฉิน", does: "หยุดเครื่องเร่ง ไล่น้ำอับเฉา เปิดไฟแดงและแตร", group: "เครื่องมือ" },
+  InnerDoor: { name: "ประตูใน", does: "ระหว่างห้องโดยสารกับห้องปรับแรงดัน", group: "ประตูและแรงดัน" },
+  EngineDoor: { name: "ประตูห้องเครื่อง", does: "ระหว่างห้องปรับแรงดันกับห้องเครื่อง", group: "ประตูและแรงดัน" },
+  OuterDoor: { name: "ประตูออกน้ำ", does: "เปิดได้เมื่อแรงดันเท่ากับน้ำข้างนอก", group: "ประตูและแรงดัน" },
+  Equalize: { name: "ปรับแรงดันอัตโนมัติ", does: "เปิดคือเติมน้ำเข้าห้อง ปิดคือระบายออก", group: "ประตูและแรงดัน" },
+  RaisePressure: { name: "วาล์วเพิ่มแรงดัน", does: "เติมน้ำเข้าห้องด้วยมือ", group: "ประตูและแรงดัน" },
+  LowerPressure: { name: "วาล์วลดแรงดัน", does: "ระบายน้ำออกด้วยมือ", group: "ประตูและแรงดัน" },
+  Fan: { name: "พัดลมฟอกอากาศ", does: "ลดคาร์บอนไดออกไซด์", group: "อากาศและเชื้อเพลิง" },
+  Oxygen: { name: "วาล์วออกซิเจน", does: "เติมออกซิเจนในห้อง", group: "อากาศและเชื้อเพลิง" },
+  TankLeft: { name: "วาล์วถังซ้าย", does: "ให้เชื้อเพลิงถังซ้ายไหลเข้าเครื่อง", group: "อากาศและเชื้อเพลิง" },
+  TankRight: { name: "วาล์วถังขวา", does: "ให้เชื้อเพลิงถังขวาไหลเข้าเครื่อง", group: "อากาศและเชื้อเพลิง" },
+  Refuel: { name: "ปั๊มเติมเชื้อเพลิง", does: "ดับเครื่องก่อน แล้วเติมจนเต็มสองถัง", group: "อากาศและเชื้อเพลิง" },
+};
+
+/** เหตุผลที่ระบบไม่ยอมทำ ตามรหัสจาก Rust */
+export const REFUSALS: readonly string[] = [
+  "",
+  "ปิดประตูในก่อน",
+  "ปิดประตูออกน้ำก่อน",
+  "แรงดันสองข้างประตูยังไม่เท่ากัน",
+  "ยังมีน้ำในห้องปรับแรงดัน ระบายออกก่อน",
+  "คนในห้องต้องสวมชุดดำน้ำก่อน",
+  "ไม่มีเชื้อเพลิงไหลเข้าเครื่อง เปิดวาล์วถังก่อน",
+  "ดับเครื่องยนต์ก่อนเติมเชื้อเพลิง",
+  "ไฟฟ้าหมด ติดเครื่องยนต์เพื่อชาร์จก่อน",
+];

@@ -1,0 +1,30 @@
+[package]
+name = "cell-wasm"
+description = "ตัวเชื่อม cell-core กับหน้าเว็บ ผ่าน WebAssembly"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+# เทสอยู่ที่ cell-core ทั้งหมด
+test = false
+doctest = false
+
+[dependencies]
+cell-core = { path = "../core" }
+# รุ่นต้องเท่ากับโปรแกรม wasm-bindgen ในเครื่อง (scripts/build-wasm.mjs เช็กให้)
+wasm-bindgen = "=0.2.130"
+
+# ราวกั้นชุดเดียวกับ cell-core
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "deny"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"

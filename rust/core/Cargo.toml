@@ -1,0 +1,19 @@
+[package]
+name = "cell-core"
+description = "สมองของโลกเซลล์ รูปทรง กระแสน้ำ และพลังงาน ตรรกะล้วน ไม่รู้จักหน้าจอ"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+# ราวกั้นให้คอมไพเลอร์คุมโค้ดที่ AI เขียน ห้ามถอด ห้ามลดระดับ ห้ามเติม allow ในไฟล์ใหม่โดยไม่บอกเจ้าของงาน
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"

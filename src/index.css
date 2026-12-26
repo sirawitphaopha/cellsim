@@ -1,0 +1,244 @@
+@import "tailwindcss";
+@import "@fontsource/sarabun/400.css";
+@import "@fontsource/sarabun/600.css";
+@import "@fontsource/sarabun/700.css";
+@import "@fontsource/roboto-mono/400.css";
+@import "@fontsource/roboto-mono/600.css";
+
+@theme {
+  --font-en: "Roboto Mono";
+  --font-sarabun: "Sarabun";
+  --font-sans: var(--font-en), var(--font-sarabun), sans-serif;
+  --color-paper: #fffdf8;
+  --color-plaster: #f6efe3;
+  --color-line: #dfd2bf;
+  --color-ink: #3b322b;
+  --color-mute: #6f6257;
+  --color-clay: #b9583c;
+  --color-clay-deep: #96432b;
+  --color-clay-soft: #f8e3d8;
+  --color-sea: #2f7f86;
+  --color-sea-deep: #22636a;
+  --color-sea-soft: #dcf0ef;
+  --color-brass: #a87a2c;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background-color: #d5eff0;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+canvas {
+  touch-action: none;
+  outline-offset: -4px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-sea);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .panel {
+    background-color: rgb(255 253 248 / 0.94);
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+    box-shadow: 0 6px 22px rgb(80 60 40 / 0.14);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 6px 16px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 0.15s,
+      color 0.15s,
+      border-color 0.15s;
+  }
+
+  /* ปุ่มหลัก พื้นดินเผา */
+  .btn-clay {
+    background-color: var(--color-clay);
+    color: #fff;
+  }
+  .btn-clay:hover {
+    background-color: var(--color-clay-deep);
+  }
+
+  /* ปุ่มรอง พื้นขาวขอบทราย */
+  .btn-plain {
+    background-color: #fff;
+    border: 1px solid var(--color-line);
+    color: var(--color-ink);
+  }
+  .btn-plain:hover {
+    background-color: var(--color-clay-soft);
+    border: 1px solid #dba78f;
+    color: var(--color-clay-deep);
+  }
+
+  /* ปุ่มออกซิเจน พื้นสีน้ำทะเล */
+  .btn-sea {
+    background-color: var(--color-sea);
+    color: #fff;
+  }
+  .btn-sea:hover {
+    background-color: var(--color-sea-deep);
+  }
+
+  /* ปุ่มไอคอนในแผง พื้นใส */
+  .btn-ghost {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0;
+    background-color: transparent;
+    color: var(--color-mute);
+  }
+  .btn-ghost:hover {
+    background-color: var(--color-clay-soft);
+    color: var(--color-clay-deep);
+  }
+
+  /* ลิงก์ในแผง */
+  .link {
+    color: var(--color-clay-deep);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: background-color 0.15s;
+    border-radius: 4px;
+  }
+  .link:hover {
+    background-color: var(--color-clay-soft);
+  }
+
+  /* ตาอยู่ใต้น้ำในห้องปรับแรงดัน */
+  .underwater {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(rgb(84 176 176 / 0.28), rgb(20 92 104 / 0.55));
+  }
+
+  /* มองผ่านช่องหมวกดำน้ำ */
+  .visor {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 62vmax 46vmax at 50% 50%,
+      transparent 0 72%,
+      #6b451e 73%,
+      #d2a45a 75%,
+      #5a3a1a 78%,
+      #1d1410 82%
+    );
+  }
+
+  /* วงปรับตำแหน่งไฟ จุดคือดวงไฟ */
+  .light-pad {
+    position: relative;
+    flex: none;
+    width: 104px;
+    height: 104px;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    cursor: grab;
+    touch-action: none;
+    transition: box-shadow 0.15s;
+  }
+  .light-pad:hover {
+    box-shadow: 0 0 0 4px var(--color-clay-soft);
+  }
+  .light-pad:active {
+    cursor: grabbing;
+  }
+  .light-dot {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #fff;
+    border-radius: 999px;
+    background-color: #ffc85a;
+    box-shadow: 0 0 12px 3px rgb(255 206 110 / 0.9);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  /* แถวรายชื่อของหน้าแยกชิ้น */
+  .shelf-row {
+    display: block;
+    width: 100%;
+    min-height: 36px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    text-align: left;
+    line-height: 1.6;
+    cursor: pointer;
+    transition: background-color 0.15s;
+  }
+  .shelf-row:hover {
+    background-color: var(--color-clay-soft);
+    color: var(--color-clay-deep);
+  }
+  .shelf-now {
+    background-color: var(--color-clay);
+    color: #fff;
+    font-weight: 600;
+  }
+  .shelf-now:hover {
+    background-color: var(--color-clay-deep);
+    color: #fff;
+  }
+
+  /* แถวในสมุดที่เจอแล้ว */
+  .row-found {
+    border: 1px solid var(--color-line);
+    background-color: #fff;
+    cursor: pointer;
+    transition: background-color 0.15s;
+  }
+  .row-found:hover {
+    background-color: var(--color-sea-soft);
+    border: 1px solid #a5cfce;
+  }
+}
+
+.skel {
+  background: linear-gradient(90deg, #f1c9ab 0%, #f8dfca 42%, #f1c9ab 84%);
+  background-size: 260% 100%;
+  animation: skel-wave 1.4s ease-in-out infinite;
+}
+@keyframes skel-wave {
+  0% {
+    background-position: 130% 0;
+  }
+  100% {
+    background-position: -30% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  .skel {
+    animation: none !important;
+    transition: none !important;
+  }
+  .skel {
+    background: #f1c9ab;
+  }
+}

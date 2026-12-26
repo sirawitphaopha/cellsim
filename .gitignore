@@ -1,0 +1,19 @@
+node_modules/
+dist/
+rust/target/
+src/wasm/pkg/
+.shots/
+*.log
+.env*
+
+# สกิลกับบันทึกส่วนตัว ที่เก็บนี้เป็นสาธารณะ ห้ามขึ้น
+.claude/
+
+# Blender สร้างใหม่ได้จากสคริปต์ และฝังที่อยู่ไฟล์ในเครื่องไว้
+__pycache__/
+*.blend
+*.blend1
+
+# โมเดลก้อนเดียวรุ่นเก่า ไม่มีโค้ดไหนเรียกแล้ว ใช้ public/models/parts แทน
+public/models/dive.glb
+public/models/half-*.glb
